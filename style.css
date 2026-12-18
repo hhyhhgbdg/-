@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #20252d;
+  color: #ffffff;
+  font-family: sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.hint {
+  font-size: 18px;
+  line-height: 1.4;
+  text-align: center;
+}
