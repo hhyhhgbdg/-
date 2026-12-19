@@ -13,10 +13,14 @@ const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const game = new Game();
 let selected = "sunflower";
+let scene = "menu";
 
 const sunflowerRect = { x: 45, y: 455, w: 260, h: 60 };
 const peashooterRect = { x: 320, y: 455, w: 280, h: 60 };
 const restartRect = { x: 740, y: 15, w: 130, h: 40 };
+const playRect = { x: 300, y: 240, w: 300, h: 70 };
+const helpRect = { x: 300, y: 330, w: 300, h: 60 };
+const backRect = { x: 300, y: 420, w: 300, h: 60 };
 
 function inside(point, rect) {
   return (
@@ -98,7 +102,45 @@ function drawZombie(x, y) {
   ctx.stroke();
 }
 
-function draw() {
+function drawMenu() {
+  ctx.fillStyle = "#141923";
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "72px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("My PvZ", WIDTH / 2, 140);
+  ctx.font = "28px sans-serif";
+  ctx.fillStyle = "#cccccc";
+  ctx.fillText("Растения против зомби", WIDTH / 2, 200);
+  drawButton(playRect, "ИГРАТЬ", true);
+  drawButton(helpRect, "КАК ИГРАТЬ", false);
+  ctx.textAlign = "start";
+}
+
+function drawHelp() {
+  ctx.fillStyle = "#141923";
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "48px sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText("Как играть", WIDTH / 2, 100);
+  ctx.font = "26px sans-serif";
+  const lines = [
+    "Выбери растение внизу экрана.",
+    "Нажми на свободную клетку, чтобы посадить.",
+    "Подсолнухи дают солнце, горошины стреляют.",
+    "Защити 3 жизни и отбей все 8 зомби.",
+  ];
+  lines.forEach((line, index) => {
+    ctx.fillText(line, WIDTH / 2, 170 + index * 45);
+  });
+  drawButton(backRect, "НАЗАД", false);
+  ctx.textAlign = "start";
+}
+
+function drawGame() {
   ctx.fillStyle = "#141923";
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
   ctx.fillStyle = "#192337";
@@ -191,6 +233,21 @@ function pointFromEvent(event) {
 canvas.addEventListener("pointerdown", (event) => {
   event.preventDefault();
   const point = pointFromEvent(event);
+  if (scene === "menu") {
+    if (inside(point, playRect)) {
+      game.reset();
+      scene = "game";
+    } else if (inside(point, helpRect)) {
+      scene = "help";
+    }
+    return;
+  }
+  if (scene === "help") {
+    if (inside(point, backRect)) {
+      scene = "menu";
+    }
+    return;
+  }
   if (inside(point, restartRect)) {
     game.reset();
     return;
@@ -229,8 +286,14 @@ let lastTime = performance.now();
 function frame(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.05);
   lastTime = now;
-  game.update(dt);
-  draw();
+  if (scene === "game") {
+    game.update(dt);
+    drawGame();
+  } else if (scene === "help") {
+    drawHelp();
+  } else {
+    drawMenu();
+  }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
