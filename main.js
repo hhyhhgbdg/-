@@ -1,3 +1,4 @@
+(() => {
 const { COLS, PLANT_COSTS, ROWS, TOTAL_ZOMBIES, Game } = globalThis.PvZ;
 
 const WIDTH = 900;
@@ -233,3 +234,4 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+})();

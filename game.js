@@ -1,3 +1,4 @@
+(() => {
 const COLS = 9;
 const ROWS = 5;
 const TOTAL_ZOMBIES = 8;
@@ -144,3 +145,4 @@ globalThis.PvZ = {
   Projectile,
   Game,
 };
+})();
